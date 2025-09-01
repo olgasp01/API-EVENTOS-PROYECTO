@@ -1,0 +1,436 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 29-07-2025 a las 22:52:23
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.0.30
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `eventos`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `actividades`
+--
+
+CREATE TABLE `actividades` (
+  `id` int(11) NOT NULL,
+  `descripcion` varchar(100) NOT NULL,
+  `duracion` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `autores`
+--
+
+CREATE TABLE `autores` (
+  `id` int(11) NOT NULL,
+  `nombres` varchar(30) NOT NULL,
+  `apellidos` varchar(30) NOT NULL,
+  `direccion` varchar(50) NOT NULL,
+  `telefono` varchar(20) NOT NULL,
+  `correo` varchar(70) NOT NULL,
+  `salario` double NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `autores`
+--
+
+INSERT INTO `autores` (`id`, `nombres`, `apellidos`, `direccion`, `telefono`, `correo`, `salario`) VALUES
+(1, 'Kaitlin', 'Osborne', 'Ap #207-6269 Euismod Road', '+573967338855', 'quisque.porttitor@google.net', 93675),
+(2, 'Deacon', 'Poole', '993-2947 Id, Av.', '+573964896383', 'facilisis.non.bibendum@outlook.com', 17259),
+(3, 'Wayne', 'Casey', '615-1492 Posuere Rd.', '+573447887764', 'amet.faucibus.ut@google.net', 16609),
+(4, 'Kennedy', 'Mullins', 'Ap #905-4774 Ut Av.', '+573748446536', 'ullamcorper.velit@hotmail.com', 40903),
+(5, 'Gil', 'Herman', '671-5902 Nec Avenue', '+573365263644', 'blandit.nam@outlook.net', 90850),
+(6, 'Amela', 'Wilder', 'Ap #284-3110 In Avenue', '+573658357769', 'ante.vivamus.non@outlook.com', 34363),
+(7, 'Adam', 'Douglas', '748-4072 Nibh. St.', '+573666732925', 'velit@outlook.net', 26156),
+(8, 'Reuben', 'Griffith', 'Ap #583-1102 Ipsum. Ave', '+573385634627', 'amet@hotmail.co', 57291),
+(9, 'Rooney', 'Grant', 'P.O. Box 176, 1561 Primis St.', '+573253773188', 'rhoncus.id.mollis@hotmail.net', 70285),
+(10, 'Xanthus', 'Goodwin', 'P.O. Box 386, 1001 Dictum Rd.', '+573797784373', 'integer.sem@hotmail.co', 96604);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `categorias`
+--
+
+CREATE TABLE `categorias` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(45) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `categorias`
+--
+
+INSERT INTO `categorias` (`id`, `nombre`) VALUES
+(1, 'Congresos'),
+(2, 'Deportivos'),
+(3, 'Concierto'),
+(4, 'Social');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `clientes`
+--
+
+CREATE TABLE `clientes` (
+  `id` int(11) NOT NULL,
+  `nombres` varchar(30) NOT NULL,
+  `apellidos` varchar(30) NOT NULL,
+  `direccion` varchar(50) NOT NULL,
+  `telefono` varchar(20) NOT NULL,
+  `correo` varchar(70) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `clientes`
+--
+
+INSERT INTO `clientes` (`id`, `nombres`, `apellidos`, `direccion`, `telefono`, `correo`) VALUES
+(1, 'Karly', 'Mendez', '8442 Id St.', '+573421585513', 'sollicitudin.a@hotmail.net'),
+(2, 'Jelani', 'Allison', '454-5705 Est, Road', '+573935817226', 'et.netus.et@yahoo.net'),
+(3, 'Dylan', 'Hubbard', '583-6824 Fusce Avenue', '+573365357625', 'felis.eget.varius@hotmail.com'),
+(4, 'Eaton', 'House', 'Ap #323-1943 Massa. St.', '+573146118694', 'donec@yahoo.co'),
+(5, 'Gay', 'Head', 'P.O. Box 713, 2900 Ante Rd.', '+573383313633', 'sagittis@google.com'),
+(6, 'Karina', 'Ware', 'Ap #760-6814 Donec Rd.', '+573478513648', 'at.auctor@hotmail.com'),
+(7, 'Lois', 'Bridges', 'P.O. Box 509, 3017 Adipiscing Rd.', '+573224382866', 'lacus.ut@hotmail.co'),
+(8, 'Xena', 'Pennington', 'P.O. Box 308, 5794 Ipsum Ave', '+573744588841', 'eget@google.net'),
+(9, 'Quinlan', 'Mcdonald', '5369 Urna. St.', '+573625212252', 'venenatis.vel@google.com'),
+(10, 'Amena', 'Dickerson', '204-6577 Nibh. Av.', '+573383543872', 'fusce.aliquet@yahoo.net'),
+(11, 'August', 'Saunders', 'P.O. Box 343, 3543 Parturient Av.', '+573516463873', 'mauris.non@hotmail.co'),
+(12, 'Karleigh', 'Duncan', 'Ap #934-5384 Molestie Avenue', '+573388615431', 'libero@hotmail.co'),
+(13, 'Risa', 'Dickson', 'P.O. Box 941, 6131 Lorem, Ave', '+573627614974', 'sed.facilisis.vitae@google.net'),
+(14, 'Gay', 'Delacruz', 'Ap #465-9297 Tincidunt Rd.', '+573455848387', 'eu.tellus@google.co'),
+(15, 'Willa', 'Bowman', '6018 Aliquet Road', '+573257675264', 'aliquam.eu.accumsan@outlook.net'),
+(16, 'Suki', 'Calhoun', 'Ap #625-9033 Pede, Ave', '+573344489529', 'risus@yahoo.co'),
+(17, 'Steven', 'Frye', 'Ap #502-4192 Mollis Road', '+573474341787', 'auctor.ullamcorper@google.net'),
+(18, 'Bevis', 'Woodard', 'P.O. Box 419, 3589 Tellus, Street', '+573833912324', 'tempor.diam@yahoo.co'),
+(19, 'Shea', 'Joyner', '7755 Euismod Rd.', '+573896369887', 'orci.donec@hotmail.com'),
+(20, 'Allegra', 'Warner', 'P.O. Box 459, 7137 Tellus Rd.', '+573323786141', 'phasellus.at@yahoo.com'),
+(21, 'Raphael', 'Avila', '983-9063 Vitae St.', '+573984525266', 'lobortis.quis@yahoo.com'),
+(22, 'Tanya', 'Morin', '305-6244 Tempus Rd.', '+573721655751', 'in@google.net'),
+(23, 'Marshall', 'Cotton', '257-6098 Arcu. Av.', '+573276985427', 'eu@hotmail.com'),
+(24, 'Anjolie', 'Craig', 'Ap #457-7104 Nec Rd.', '+573433727111', 'urna@yahoo.co'),
+(25, 'Raymond', 'Atkinson', '414-9688 Nunc St.', '+573264637337', 'sollicitudin.commodo@outlook.net'),
+(26, 'Isabella', 'Pickett', 'Ap #436-7728 Est, Av.', '+573228566353', 'sed@google.net'),
+(27, 'Dana', 'Cherry', '1350 Mattis. St.', '+573327954861', 'venenatis.lacus@yahoo.net'),
+(28, 'Lee', 'Bennett', '666-3393 Facilisis. Rd.', '+573581243898', 'magna@outlook.net'),
+(29, 'Trevor', 'Valencia', '2874 Fermentum Road', '+573417634748', 'neque@google.co'),
+(30, 'Michael', 'Oneil', '6350 Quis Rd.', '+573286333785', 'tempor.diam.dictum@hotmail.net'),
+(31, 'Georgia', 'Lopez', 'Ap #340-8347 Quam Rd.', '+573373661325', 'et.netus.et@yahoo.co'),
+(32, 'Shellie', 'Mathis', 'P.O. Box 673, 7999 Cursus Street', '+573374148149', 'proin@yahoo.co'),
+(33, 'Rebecca', 'Hampton', '287-3152 Duis St.', '+573823618665', 'libero.proin@google.com'),
+(34, 'Edan', 'Spence', '402-3395 Sit Road', '+573578694458', 'elit.nulla.facilisi@outlook.com'),
+(35, 'Katell', 'Sheppard', 'Ap #876-9620 At, Rd.', '+573795687158', 'at.nisi.cum@hotmail.co'),
+(36, 'Quon', 'Mcknight', '379-9074 Curabitur Avenue', '+573615846688', 'risus@yahoo.co'),
+(37, 'Kitra', 'Young', 'P.O. Box 800, 5514 In Street', '+573295935412', 'elementum@outlook.com'),
+(38, 'Axel', 'Mcfarland', 'Ap #923-1492 Posuere, St.', '+573532133252', 'elit.a@yahoo.com'),
+(39, 'Eric', 'Le', '663-131 Neque. Street', '+573822524438', 'mauris.a.nunc@yahoo.net'),
+(40, 'Wyoming', 'Rowland', '5686 Lacus. Rd.', '+573385444134', 'magna@yahoo.com'),
+(41, 'Zia', 'Baxter', '574-8432 Sit Avenue', '+573121877455', 'mauris@outlook.co'),
+(42, 'Dante', 'Wood', '758-6935 Malesuada Rd.', '+573877548835', 'suspendisse.commodo@yahoo.co'),
+(43, 'Joel', 'Dean', '909-2602 Volutpat. Avenue', '+573345324762', 'integer.vitae@google.net'),
+(44, 'Ciaran', 'Burke', '772-7329 Aliquam Avenue', '+573795732523', 'at.risus.nunc@outlook.com'),
+(45, 'Troy', 'Dotson', 'Ap #741-6482 Est, St.', '+573742336638', 'et.tristique@hotmail.net'),
+(46, 'Kim', 'Head', '4015 Tortor, St.', '+573632484835', 'vestibulum.neque.sed@google.com'),
+(47, 'Leilani', 'Fuller', '8491 Non Street', '+573662775442', 'mauris.sapien@google.co'),
+(48, 'Lydia', 'English', 'P.O. Box 323, 1676 Enim. Road', '+573116317686', 'morbi@google.net'),
+(49, 'Abdul', 'Horn', 'Ap #272-1510 Sodales. Av.', '+573532389353', 'adipiscing.non@google.com'),
+(50, 'Remedios', 'Fletcher', '363-6801 Quis Avenue', '+573826643777', 'arcu.morbi@outlook.com'),
+(51, 'Katell', 'Gregory', 'Ap #930-1798 Feugiat Rd.', '+573387172586', 'eu.nulla.at@hotmail.com'),
+(52, 'Grace', 'Baker', 'Ap #124-418 Pellentesque Street', '+573768371553', 'nec.urna.suscipit@outlook.com'),
+(53, 'Dennis', 'Valdez', '324-740 Diam Rd.', '+573746767877', 'eu.ultrices@outlook.com'),
+(54, 'Holly', 'Grimes', 'Ap #849-5516 Ante Rd.', '+573639262724', 'montes.nascetur@hotmail.net'),
+(55, 'Rhea', 'Stevens', '400-8409 Arcu. St.', '+573836735953', 'imperdiet@google.co'),
+(56, 'Jin', 'Weaver', 'P.O. Box 674, 4245 Eu, Rd.', '+573127788731', 'imperdiet@yahoo.co'),
+(57, 'Murphy', 'Gentry', 'Ap #677-8426 Ipsum Avenue', '+573415128429', 'ipsum.suspendisse.sagittis@yahoo.com'),
+(58, 'Noelle', 'Forbes', '215-5572 Urna. Road', '+573567542524', 'bibendum.ullamcorper@google.com'),
+(59, 'Elton', 'Larson', '375-1782 Interdum Ave', '+573168177882', 'nunc.ac@hotmail.co'),
+(60, 'Britanney', 'Burgess', 'Ap #612-4794 Amet Av.', '+573841867255', 'sit.amet@outlook.net'),
+(61, 'Emi', 'Valencia', '6265 Ac Street', '+573891137513', 'facilisis.vitae@hotmail.co'),
+(62, 'Kimberley', 'Sutton', 'Ap #100-8403 Non Rd.', '+573151788622', 'a.dui@outlook.co'),
+(63, 'Dara', 'Snow', '703-3668 Nullam Ave', '+573166484618', 'nunc@google.net'),
+(64, 'Robin', 'Gross', '424-5839 Gravida Rd.', '+573868348682', 'libero.morbi@outlook.co'),
+(65, 'Kameko', 'Terry', 'Ap #335-8463 Est Avenue', '+573141261267', 'morbi.metus@outlook.net'),
+(66, 'Dorothy', 'Navarro', 'P.O. Box 240, 1163 Lorem Street', '+573384564328', 'sed.nunc@outlook.net'),
+(67, 'Caldwell', 'Graham', 'P.O. Box 586, 6664 Mi Rd.', '+573224557222', 'dapibus.gravida.aliquam@hotmail.net'),
+(68, 'Ross', 'Mcleod', 'Ap #727-7222 Libero Rd.', '+573783933318', 'tempus.risus@yahoo.com'),
+(69, 'Hayden', 'Mccall', 'Ap #873-8808 Ipsum Rd.', '+573265593435', 'donec.tempor.est@outlook.net'),
+(70, 'Alexis', 'Tillman', 'P.O. Box 856, 9578 Ornare. St.', '+573893963859', 'vehicula.aliquet@hotmail.net'),
+(71, 'Scarlet', 'Bradley', '535-2897 Molestie Road', '+573442412684', 'interdum.enim.non@outlook.co'),
+(72, 'Azalia', 'Valdez', 'Ap #947-3441 Eu, Ave', '+573692638726', 'dolor.sit@google.co'),
+(73, 'Jennifer', 'Foster', '557-8414 Vitae Avenue', '+573528545267', 'dui.lectus@yahoo.net'),
+(74, 'Lars', 'Kirkland', '764-3947 Dui St.', '+573228267555', 'magna.a@yahoo.net'),
+(75, 'Gabriel', 'Stuart', '6733 Ac Rd.', '+573469928744', 'quisque.fringilla@yahoo.co'),
+(76, 'Benedict', 'Johnson', '346-8498 Sem, Street', '+573248565899', 'nam.ligula.elit@google.net'),
+(77, 'Barclay', 'Daugherty', 'Ap #454-7860 Consequat St.', '+573671255587', 'dolor.nulla@outlook.com'),
+(78, 'Scarlett', 'Harding', '8974 Placerat, Road', '+573926952421', 'dolor@yahoo.co'),
+(79, 'Hashim', 'Mayo', '384-6460 Nulla Rd.', '+573566689335', 'in.tincidunt@yahoo.net'),
+(80, 'Kennedy', 'Huff', '812-5534 Iaculis St.', '+573425246368', 'aliquam.adipiscing.lacus@yahoo.net'),
+(81, 'Jayme', 'Sweeney', 'Ap #211-3916 Nunc Rd.', '+573946433541', 'rutrum@hotmail.co'),
+(82, 'Denton', 'Hughes', '633 Vitae Rd.', '+573537954225', 'egestas.a@google.net'),
+(83, 'Eugenia', 'Wiggins', '591-9641 Risus. Avenue', '+573674422575', 'elit.erat@google.co'),
+(84, 'Hillary', 'Reeves', 'P.O. Box 115, 534 Egestas St.', '+573624621521', 'orci.in@outlook.net'),
+(85, 'Clark', 'Moses', 'Ap #647-4618 Nisl. St.', '+573213989249', 'tempus.mauris@hotmail.com'),
+(86, 'Xanthus', 'Mcfarland', 'P.O. Box 438, 841 Magnis Street', '+573455318586', 'felis@hotmail.co'),
+(87, 'Charlotte', 'Henson', 'Ap #574-5949 Justo St.', '+573244463866', 'lorem.ipsum.sodales@hotmail.com'),
+(88, 'Evelyn', 'Weaver', '651 Vitae Ave', '+573251925672', 'ac.arcu@hotmail.net'),
+(89, 'Xyla', 'Hayes', 'Ap #603-9817 Gravida Rd.', '+573758642992', 'quisque.libero@hotmail.net'),
+(90, 'Shelley', 'Barker', '617-8228 Mollis Road', '+573178255783', 'mattis.ornare@hotmail.net'),
+(91, 'Penelope', 'Madden', 'Ap #279-3834 A St.', '+573338463526', 'metus.aliquam@outlook.com'),
+(92, 'Linda', 'Maldonado', '5292 Nulla. Rd.', '+573836157288', 'nulla.facilisi.sed@outlook.co'),
+(93, 'Leonard', 'Hardy', 'Ap #219-7039 Dignissim Avenue', '+573767292826', 'fusce.mi@hotmail.net'),
+(94, 'Jared', 'Walter', 'Ap #207-6486 Sem, Ave', '+573229318827', 'at.pede@hotmail.net'),
+(95, 'Quentin', 'Farrell', '753-3582 Eu Av.', '+573675251145', 'venenatis.a@google.net'),
+(96, 'Candace', 'Harrington', 'Ap #995-9345 Egestas. Street', '+573666459362', 'mauris.a@google.com'),
+(97, 'Kenneth', 'Stark', 'Ap #374-8957 Vel Ave', '+573779223368', 'vestibulum.mauris@hotmail.com'),
+(98, 'Mohammad', 'Gill', 'Ap #689-3287 Felis St.', '+573617777181', 'etiam.vestibulum@hotmail.com'),
+(99, 'Zenaida', 'Ross', 'Ap #178-3568 Odio. St.', '+573841342838', 'orci@google.com'),
+(100, 'Dara', 'Abbott', 'P.O. Box 962, 2396 A Rd.', '+573326413163', 'lacus.mauris@google.co'),
+(101, 'Ima', 'Mercado', '7234 Lorem Road', '+573737272426', 'elit.nulla@hotmail.net'),
+(102, 'Michelle', 'Morrow', 'P.O. Box 544, 3580 Diam. St.', '+573241235728', 'adipiscing.lobortis@hotmail.net'),
+(103, 'Vincent', 'Clemons', 'Ap #406-4814 Malesuada Av.', '+573547859312', 'luctus@outlook.co'),
+(104, 'Byron', 'Frye', '9383 Tristique St.', '+573568158471', 'orci.ut@yahoo.com'),
+(105, 'Rogan', 'Shaffer', '127-7589 Mi. Street', '+573827874776', 'in@hotmail.net'),
+(106, 'Darryl', 'Mcguire', 'P.O. Box 399, 6589 Enim. Road', '+573233594856', 'amet.lorem@hotmail.com'),
+(107, 'Abdul', 'Wilcox', 'Ap #201-7173 Sem Ave', '+573723617157', 'morbi.non@hotmail.com'),
+(108, 'Lacy', 'Higgins', 'Ap #265-6823 Nullam Street', '+573395686323', 'vel.arcu@hotmail.net'),
+(109, 'Benedict', 'Velez', 'Ap #100-1553 Sapien. Rd.', '+573814579864', 'nec.diam.duis@outlook.com'),
+(110, 'Chantale', 'Howe', 'Ap #403-7260 Nullam St.', '+573325581384', 'molestie.tortor.nibh@outlook.com'),
+(111, 'Ira', 'Moran', 'Ap #278-2768 Arcu Ave', '+573362256729', 'nisi.mauris@hotmail.com'),
+(112, 'Elvis', 'Myers', 'Ap #200-9510 Eu Ave', '+573745621842', 'sed.sapien@google.net'),
+(113, 'Rhea', 'Barlow', 'Ap #663-3270 Eu Road', '+573848983972', 'urna.vivamus.molestie@google.co'),
+(114, 'Desirae', 'William', 'P.O. Box 707, 4359 Orci St.', '+573878187285', 'leo.in.lobortis@outlook.com'),
+(115, 'Upton', 'Wilkerson', '829-5928 Quisque Av.', '+573563474977', 'mi.felis@hotmail.com'),
+(116, 'Devin', 'Pace', '399-1387 Natoque Ave', '+573769916764', 'tellus.aenean.egestas@outlook.net'),
+(117, 'Brody', 'Cummings', 'Ap #547-4229 Egestas St.', '+573643966461', 'consequat.auctor.nunc@outlook.com'),
+(118, 'Myra', 'Fernandez', '606-3892 Pharetra Rd.', '+573636372757', 'hendrerit.id.ante@yahoo.com'),
+(119, 'Lillian', 'Morrow', '9960 Pede Ave', '+573833612144', 'integer@outlook.com'),
+(120, 'Catherine', 'Carroll', 'Ap #102-937 Erat St.', '+573514258363', 'a.sollicitudin.orci@hotmail.co');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `eventos`
+--
+
+CREATE TABLE `eventos` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(50) NOT NULL,
+  `descripcion` varchar(100) NOT NULL,
+  `fechainicio` date NOT NULL,
+  `fechafin` date NOT NULL,
+  `lugar` varchar(50) NOT NULL,
+  `capacidad` int(11) NOT NULL,
+  `valor` double NOT NULL,
+  `categorias_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `metodospagos`
+--
+
+CREATE TABLE `metodospagos` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `metodospagos`
+--
+
+INSERT INTO `metodospagos` (`id`, `nombre`) VALUES
+(1, 'Efectivo'),
+(2, 'Tarjeta Debito Visa'),
+(3, 'Tarjeta Credito'),
+(4, 'Transferencia');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `pagos`
+--
+
+CREATE TABLE `pagos` (
+  `id` int(11) NOT NULL,
+  `fecha` date NOT NULL,
+  `valor` double NOT NULL,
+  `observacion` varchar(100) NOT NULL,
+  `eventos_id` int(11) NOT NULL,
+  `metodospagos_id` int(11) NOT NULL,
+  `clientes_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `programaciones`
+--
+
+CREATE TABLE `programaciones` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(50) NOT NULL,
+  `duracion` int(11) NOT NULL,
+  `capacidad` int(11) NOT NULL,
+  `valor` double NOT NULL,
+  `eventos_id` int(11) NOT NULL,
+  `autores_id` int(11) NOT NULL,
+  `actividades_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `actividades`
+--
+ALTER TABLE `actividades`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `autores`
+--
+ALTER TABLE `autores`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `categorias`
+--
+ALTER TABLE `categorias`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `clientes`
+--
+ALTER TABLE `clientes`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `eventos`
+--
+ALTER TABLE `eventos`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_eventos_categorias_idx` (`categorias_id`);
+
+--
+-- Indices de la tabla `metodospagos`
+--
+ALTER TABLE `metodospagos`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `pagos`
+--
+ALTER TABLE `pagos`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_pagos_eventos1_idx` (`eventos_id`),
+  ADD KEY `fk_pagos_metodospagos1_idx` (`metodospagos_id`),
+  ADD KEY `fk_pagos_clientes1_idx` (`clientes_id`);
+
+--
+-- Indices de la tabla `programaciones`
+--
+ALTER TABLE `programaciones`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_programaciones_eventos1_idx` (`eventos_id`),
+  ADD KEY `fk_programaciones_autores1_idx` (`autores_id`),
+  ADD KEY `fk_programaciones_actividades1_idx` (`actividades_id`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `autores`
+--
+ALTER TABLE `autores`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT de la tabla `categorias`
+--
+ALTER TABLE `categorias`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `clientes`
+--
+ALTER TABLE `clientes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
+
+--
+-- AUTO_INCREMENT de la tabla `eventos`
+--
+ALTER TABLE `eventos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `metodospagos`
+--
+ALTER TABLE `metodospagos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `pagos`
+--
+ALTER TABLE `pagos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `programaciones`
+--
+ALTER TABLE `programaciones`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- Restricciones para tablas volcadas
+--
+
+--
+-- Filtros para la tabla `eventos`
+--
+ALTER TABLE `eventos`
+  ADD CONSTRAINT `fk_eventos_categorias` FOREIGN KEY (`categorias_id`) REFERENCES `categorias` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+--
+-- Filtros para la tabla `pagos`
+--
+ALTER TABLE `pagos`
+  ADD CONSTRAINT `fk_pagos_clientes1` FOREIGN KEY (`clientes_id`) REFERENCES `clientes` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  ADD CONSTRAINT `fk_pagos_eventos1` FOREIGN KEY (`eventos_id`) REFERENCES `eventos` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  ADD CONSTRAINT `fk_pagos_metodospagos1` FOREIGN KEY (`metodospagos_id`) REFERENCES `metodospagos` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+--
+-- Filtros para la tabla `programaciones`
+--
+ALTER TABLE `programaciones`
+  ADD CONSTRAINT `fk_programaciones_actividades1` FOREIGN KEY (`actividades_id`) REFERENCES `actividades` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  ADD CONSTRAINT `fk_programaciones_autores1` FOREIGN KEY (`autores_id`) REFERENCES `autores` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  ADD CONSTRAINT `fk_programaciones_eventos1` FOREIGN KEY (`eventos_id`) REFERENCES `eventos` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
